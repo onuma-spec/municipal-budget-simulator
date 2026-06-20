@@ -175,12 +175,21 @@
       #step-bar, #sticky, .no-print { display: none !important; }
       .screen { display: none !important; }
       #s5.active { display: block !important; }
-      .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+      .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; margin-bottom: 8px !important; }
       tr { break-inside: avoid; page-break-inside: avoid; }
+      tfoot { display: table-row-group !important; }
       .print-page-break { break-before: page; page-break-before: always; }
-      .proc-step { margin-bottom: 8px !important; gap: 8px !important; }
-      .proc-circle { width: 24px !important; height: 24px !important; font-size: 0.72rem !important; }
-      .action-card { min-width: 120px !important; padding: 7px 9px !important; }
+      .proc-section { padding: 8px 10px !important; margin-bottom: 8px !important; }
+      .proc-step { margin-bottom: 6px !important; gap: 8px !important; }
+      .proc-circle { width: 22px !important; height: 22px !important; font-size: 0.7rem !important; flex-shrink: 0 !important; }
+      .proc-content h4 { font-size: 0.8rem !important; margin-bottom: 1px !important; }
+      .proc-content p { font-size: 0.72rem !important; }
+      .action-grid { gap: 6px !important; }
+      .action-card { min-width: 120px !important; padding: 6px 8px !important; }
+      .action-card h4 { font-size: 0.8rem !important; margin-bottom: 3px !important; }
+      .action-card p { font-size: 0.72rem !important; }
+      #s5 h2 { font-size: 0.95rem !important; margin: 4px 0 6px !important; }
+      #s5 hr { margin: 8px 0 !important; }
     }
   </style>
 </head>
@@ -1617,7 +1626,7 @@ function buildS5() {
         </div>
         <div class="action-card">
           <h4>🖊️ 議会への請願</h4>
-          <p>議員の紹介を得て議会に請願書を提出できます。議会には受理・審議の義務があります。（憲法第16条・地方自治法第124条）</p>
+          <p>議員の紹介を得て議会に請願書を提出できます。（請願権：憲法第16条、提出手続：地方自治法第124条）</p>
         </div>
         <div class="action-card">
           <h4>📝 議員への陳情</h4>
