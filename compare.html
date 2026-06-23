@@ -80,7 +80,7 @@ select:disabled { background: #f7fafc; cursor: not-allowed; color: #a0aec0; }
 .chart-legend { display: flex; gap: 16px; font-size: 0.75rem; margin-bottom: 12px; }
 .chart-dot { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
 .chart-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
-.chart-lbl { font-size: 0.73rem; font-weight: 600; color: #4a5568; min-width: 82px; text-align: right; padding-top: 2px; line-height: 1.2; }
+.chart-lbl { font-size: 0.73rem; font-weight: 600; color: #4a5568; width: 135px; flex-shrink: 0; text-align: right; padding-top: 2px; line-height: 1.2; }
 .chart-bars { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .chart-bar { display: flex; align-items: center; gap: 6px; }
 .chart-bar-bg { flex: 1; background: #edf2f7; border-radius: 3px; height: 12px; overflow: hidden; }
@@ -101,7 +101,7 @@ select:disabled { background: #f7fafc; cursor: not-allowed; color: #a0aec0; }
   .ov-grid { grid-template-columns: 1fr; }
   .cmp-table { font-size: 0.74rem; }
   .cmp-table td, .cmp-table th { padding: 5px 4px; }
-  .chart-lbl { min-width: 64px; font-size: 0.67rem; }
+  .chart-lbl { width: 100px; flex-shrink: 0; font-size: 0.67rem; }
   .chart-val { min-width: 70px; font-size: 0.62rem; }
 }
 </style>
@@ -779,11 +779,27 @@ function buildChart(title, items, LN, RN) {
 }
 
 function buildRevChart(L, R) {
-  const items = REV_CATS.map(({ key }) => ({
-    label: key,
-    lp: getTotal(L.rev[key] || 0) / L.pop * 1000,
-    rp: getTotal(R.rev[key] || 0) / R.pop * 1000,
-  }));
+  const items = [];
+  REV_CATS.forEach(({ key }) => {
+    if (key === '地方税') {
+      const lTax = L.rev['地方税'] || {}, rTax = R.rev['地方税'] || {};
+      const allKeys = [...new Set([...Object.keys(lTax), ...Object.keys(rTax)])];
+      const ordered = TAX_ITEM_ORDER.filter(k => allKeys.includes(k));
+      allKeys.filter(k => !TAX_ITEM_ORDER.includes(k)).forEach(k => ordered.push(k));
+      ordered.forEach(sk => {
+        const lv = typeof lTax[sk] === 'number' ? lTax[sk] : 0;
+        const rv = typeof rTax[sk] === 'number' ? rTax[sk] : 0;
+        if (lv === 0 && rv === 0) return;
+        items.push({ label: sk, lp: lv / L.pop * 1000, rp: rv / R.pop * 1000 });
+      });
+    } else {
+      items.push({
+        label: key,
+        lp: getTotal(L.rev[key] || 0) / L.pop * 1000,
+        rp: getTotal(R.rev[key] || 0) / R.pop * 1000,
+      });
+    }
+  });
   return buildChart('📊 歳入 一人当たり比較（円/人）', items, L.n, R.n);
 }
 
