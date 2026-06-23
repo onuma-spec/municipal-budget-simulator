@@ -138,6 +138,7 @@
     #sticky-total { font-size: 1.05rem; font-weight: bold; color: #fefcbf; }
     #sticky-badge { display: none; background: #ed8936; color: white; font-size: 0.8rem; font-weight: bold; border: none; border-radius: 20px; padding: 5px 13px; cursor: pointer; white-space: nowrap; }
     #sticky-next-btn { display: none; background: #48bb78; color: white; font-size: 0.8rem; font-weight: bold; border: none; border-radius: 20px; padding: 5px 13px; cursor: pointer; white-space: nowrap; }
+    #sticky-cmp-btn { background: #553c9a; color: white; font-size: 0.8rem; font-weight: bold; border: none; border-radius: 20px; padding: 5px 13px; cursor: pointer; white-space: nowrap; }
     @keyframes pulse-sticky { 0%, 100% { box-shadow: 0 0 0 0 rgba(72,187,120,0.7); } 60% { box-shadow: 0 0 0 9px rgba(72,187,120,0); } }
     .pulse-sticky { animation: pulse-sticky 1.6s ease-in-out infinite; }
 
@@ -214,6 +215,7 @@
   <span id="sticky-total">0億円</span>
   <span id="sticky-pct" style="font-size:0.78rem;opacity:0.8;"></span>
   <button id="sticky-badge" onclick="advanceRound()">もう1ラウンド →</button>
+  <button id="sticky-cmp-btn" onclick="openCompare()">📊 他の市区町村と比較</button>
   <button id="sticky-next-btn" onclick="goToS3()">歳入への影響を見る →</button>
 </div>
 
@@ -1643,6 +1645,10 @@ function buildS5() {
       <button class="btn btn-s" onclick="resetAll()">最初からやり直す</button>
       <button class="btn btn-s" onclick="buildS6();showScreen(6)">あとがき →</button>
     </div>`;
+}
+
+function openCompare() {
+  if (state.code) window.open('compare.html?muni=' + state.code, '_blank');
 }
 
 function resetAll() {
